@@ -218,7 +218,7 @@ export async function POST() {
         source_url: item.source_url,
         source_reference: item.external_id,
         raw_excerpt: item.description.slice(0, 1200),
-        verification_status: "source_listed"
+        verification_status: "unverified"
       });
       saved++;
     }
