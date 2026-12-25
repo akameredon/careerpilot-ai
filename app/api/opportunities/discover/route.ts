@@ -13,7 +13,7 @@ type FeedJob = {
   company?: string;
   description?: string;
   tags?: string[] | string;
-  job_types?: string[];
+  job_types?: string[];\n  job_type?: string;
   location?: string;
   candidate_required_location?: string;
   remote?: boolean;
@@ -69,8 +69,8 @@ function normalize(source: string, raw: FeedJob) {
   const description = cleanHtml(raw.description ?? "");
   const tags = Array.isArray(raw.tags) ? raw.tags : typeof raw.tags === "string" ? raw.tags.split(",") : [];
   const location = (raw.location ?? raw.candidate_required_location ?? "").trim();
-  const remote = raw.remote === true || /remote|worldwide|anywhere/i.test(location);
-  const typeText = [...(raw.job_types ?? []), raw.category ?? ""].join(" ").toLowerCase();
+  const remote = source === "Remotive" || raw.remote === true || /remote|worldwide|anywhere/i.test(location);
+  const typeText = [...(raw.job_types ?? []), raw.job_type ?? "", raw.category ?? ""].join(" ").toLowerCase();
   const opportunityType = /contract|freelance|temporary/i.test(typeText) ? "contract" : "job";
   const externalId = String(raw.slug ?? raw.id ?? url).slice(0, 240);
   const published = raw.created_at ? new Date(raw.created_at * 1000).toISOString()
