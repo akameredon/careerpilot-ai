@@ -31,16 +31,6 @@ type Evidence = {
   verification_status: string;
 };
 
-type Profile = {
-  id: string;
-  full_name: string;
-  preferred_positioning: string;
-  professional_summary: string;
-  search_market: string;
-  opportunity_priority: string;
-  profile_data: Record<string, unknown>;
-};
-
 const SOURCES = [
   { name: "Remote OK", url: "https://remoteok.com/api" },
   { name: "Arbeitnow", url: "https://www.arbeitnow.com/api/job-board-api" },
