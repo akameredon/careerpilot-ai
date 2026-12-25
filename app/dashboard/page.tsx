@@ -17,7 +17,7 @@ export default async function Dashboard() {
 
   return <main className="dashboard">
     <aside className="sidebar"><div className="sidebrand"><Link href="/" className="brand"><span className="brandmark">C</span>CareerPilot<span style={{color:"var(--gold)"}}>AI</span></Link></div>
-      <div className="side-label">Workspace</div><Link className="side-link active" href="/dashboard">▦ Overview</Link><span className="side-link">◎ Career profile</span><span className="side-link">⌕ Opportunity radar</span><span className="side-link">▤ Applications</span><span className="side-link">◷ Follow-ups</span><div className="side-label">Personal</div><span className="side-link">✦ Career coach</span><span className="side-link">⚙ Settings</span>
+      <div className="side-label">Workspace</div><Link className="side-link active" href="/dashboard">▦ Overview</Link><Link className="side-link" href="/career-profile">◎ Career profile</Link><span className="side-link">⌕ Opportunity radar</span><span className="side-link">▤ Applications</span><span className="side-link">◷ Follow-ups</span><div className="side-label">Personal</div><span className="side-link">✦ Career coach</span><span className="side-link">⚙ Settings</span>
     </aside>
     <section className="dash-main">
       <div className="dash-top"><div><div style={{fontSize:11,color:"#8b96aa",marginBottom:7}}>YOUR PRIVATE CAREER WORKSPACE</div><h1>Welcome to CareerPilot AI</h1><p>Signed in as {email}</p></div><div style={{display:"flex",alignItems:"center",gap:12}}><div className="avatar">{email.charAt(0).toUpperCase()}</div><form action={signOut}><button type="submit" className="btn btn-outline">Sign out</button></form></div></div>
