@@ -23,13 +23,10 @@ export async function createCareerProfile(formData: FormData) {
   const fullName = textValue(formData, "full_name", 180);
   if (!fullName) redirect(`${PROFILE_PATH}?error=name_required`);
 
-  const { error } = await supabase.from("career_master_profiles").insert({
-    full_name: fullName,
-    preferred_positioning: textValue(formData, "preferred_positioning", 240),
-    professional_summary: textValue(formData, "professional_summary", 3000),
-    profile_data: {},
-    open_questions: [],
-    profile_status: "draft"
+  const { error } = await supabase.rpc("careerpilot_create_identity", {
+    p_full_name: fullName,
+    p_preferred_positioning: textValue(formData, "preferred_positioning", 240),
+    p_professional_summary: textValue(formData, "professional_summary", 3000)
   });
   if (error) redirect(`${PROFILE_PATH}?error=profile_create_failed`);
   revalidatePath(PROFILE_PATH);
@@ -56,17 +53,17 @@ export async function saveCareerProfile(formData: FormData) {
   try { new Intl.DateTimeFormat("en", { timeZone: timezone }).format(); } catch { redirect(`${PROFILE_PATH}?error=invalid_timezone`); }
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(dailySearchTime)) redirect(`${PROFILE_PATH}?error=invalid_time`);
 
-  const { error } = await supabase.from("career_master_profiles").update({
-    full_name: fullName,
-    preferred_positioning: textValue(formData, "preferred_positioning", 240),
-    professional_summary: textValue(formData, "professional_summary", 3000),
-    search_market: textValue(formData, "search_market", 40),
-    opportunity_priority: textValue(formData, "opportunity_priority", 40),
-    timezone,
-    daily_search_time: dailySearchTime,
-    profile_data: profileData,
-    updated_at: new Date().toISOString()
-  }).eq("id", id);
+  const { error } = await supabase.rpc("careerpilot_update_identity", {
+    p_id: id,
+    p_full_name: fullName,
+    p_preferred_positioning: textValue(formData, "preferred_positioning", 240),
+    p_professional_summary: textValue(formData, "professional_summary", 3000),
+    p_search_market: textValue(formData, "search_market", 40),
+    p_opportunity_priority: textValue(formData, "opportunity_priority", 40),
+    p_timezone: timezone,
+    p_daily_search_time: dailySearchTime,
+    p_profile_data: profileData
+  });
 
   if (error) redirect(`${PROFILE_PATH}?error=profile_save_failed`);
   revalidatePath(PROFILE_PATH);
@@ -80,13 +77,12 @@ export async function addCareerEvidence(formData: FormData) {
   const category = textValue(formData, "category", 80);
   if (!profileId || !claim || !category) redirect(`${PROFILE_PATH}?error=evidence_required`);
 
-  const { error } = await supabase.from("career_profile_evidence").insert({
-    profile_id: profileId,
-    category,
-    claim,
-    verification_status: "needs_clarification",
-    evidence_needed: textValue(formData, "evidence_needed", 500) || null,
-    notes: textValue(formData, "notes", 1000) || null
+  const { error } = await supabase.rpc("careerpilot_add_evidence", {
+    p_profile_id: profileId,
+    p_category: category,
+    p_claim: claim,
+    p_evidence_needed: textValue(formData, "evidence_needed", 500) || null,
+    p_notes: textValue(formData, "notes", 1000) || null
   });
   if (error) redirect(`${PROFILE_PATH}?error=evidence_save_failed`);
   revalidatePath(PROFILE_PATH);
@@ -101,11 +97,12 @@ export async function updateCareerEvidence(formData: FormData) {
     redirect(`${PROFILE_PATH}?error=invalid_evidence_status`);
   }
 
-  const { error } = await supabase.from("career_profile_evidence").update({
-    verification_status: status,
-    evidence_needed: textValue(formData, "evidence_needed", 500) || null,
-    notes: textValue(formData, "notes", 1000) || null
-  }).eq("id", id);
+  const { error } = await supabase.rpc("careerpilot_update_evidence", {
+    p_id: id,
+    p_status: status,
+    p_evidence_needed: textValue(formData, "evidence_needed", 500) || null,
+    p_notes: textValue(formData, "notes", 1000) || null
+  });
   if (error) redirect(`${PROFILE_PATH}?error=evidence_update_failed`);
   revalidatePath(PROFILE_PATH);
   redirect(`${PROFILE_PATH}?evidence_updated=1`);
