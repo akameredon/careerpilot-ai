@@ -26,7 +26,7 @@ export default async function LoginPage({ searchParams }: Props) {
           <button className="btn btn-outline" type="submit" style={{width:"100%",cursor:"pointer"}}>Create account</button>
         </form>
       </div>
-      <p style={{fontSize:12,color:"#8a95a8",lineHeight:1.6,marginTop:22}}>Email confirmation may be required. Use an email address you control. Your account is separate from any other CareerPilot user's workspace.</p>
+      <p style={{fontSize:12,color:"#8a95a8",lineHeight:1.6,marginTop:22}}>Email confirmation may be required. Use an email address you control. Your account is separate from any other CareerPilot user&apos;s workspace.</p>
       <p style={{fontSize:12,color:"#8a95a8",textAlign:"center",marginTop:18}}><Link href="/" style={{color:"var(--blue)",fontWeight:700}}>Return to home</Link></p>
     </section>
   </main>;
