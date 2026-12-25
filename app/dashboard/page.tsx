@@ -11,7 +11,7 @@ export default async function Dashboard() {
   const email = typeof data.claims.email === "string" ? data.claims.email : "CareerPilot member";
 
   const [{ data: profile }, { count: opportunityCount }, { count: applicationCount }, { count: taskCount }, { data: latest }, { data: lastRun }] = await Promise.all([
-    supabase.from("career_master_profiles").select("full_name,preferred_positioning,profile_data,timezone,daily_search_time,daily_search_enabled").maybeSingle(),
+    supabase.rpc("careerpilot_my_identity"),
     supabase.from("opportunity_records").select("id", { count: "exact", head: true }).eq("owner_id", ownerId).not("source_name","is",null),
     supabase.from("opportunity_applications").select("id", { count: "exact", head: true }).eq("owner_id", ownerId),
     supabase.from("opportunity_tasks").select("id", { count: "exact", head: true }).eq("owner_id", ownerId).neq("status","completed"),
