@@ -131,17 +131,11 @@ export async function POST() {
   const { data: auth, error: authError } = await supabase.auth.getUser();
   if (authError || !auth.user) return NextResponse.json({ error: "Authentication required." }, { status: 401 });
 
-  const { data: profile, error: profileError } = await supabase
-    .from("career_master_profiles")
-    .select("id,full_name,preferred_positioning,professional_summary,search_market,opportunity_priority,profile_data")
-    .maybeSingle();
+  const { data: profile, error: profileError } = await supabase.rpc("careerpilot_my_identity");
   if (profileError) return NextResponse.json({ error: "Could not securely load Career Identity." }, { status: 500 });
   if (!profile) return NextResponse.json({ error: "Create your Career Identity before discovery." }, { status: 409 });
 
-  const { data: evidenceRows, error: evidenceError } = await supabase
-    .from("career_profile_evidence")
-    .select("category,claim,verification_status")
-    .eq("profile_id", profile.id);
+  const { data: evidenceRows, error: evidenceError } = await supabase.rpc("careerpilot_my_evidence");
   if (evidenceError) return NextResponse.json({ error: "Could not load profile evidence." }, { status: 500 });
   const evidence = (evidenceRows ?? []) as Evidence[];
 
