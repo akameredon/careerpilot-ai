@@ -54,7 +54,7 @@ export async function saveCareerProfile(formData: FormData) {
 
   if (!id || !fullName) redirect(`${PROFILE_PATH}?error=required_fields`);
   try { new Intl.DateTimeFormat("en", { timeZone: timezone }).format(); } catch { redirect(`${PROFILE_PATH}?error=invalid_timezone`); }
-  if (!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(dailySearchTime)) redirect(`${PROFILE_PATH}?error=invalid_time`);
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(dailySearchTime)) redirect(`${PROFILE_PATH}?error=invalid_time`);
 
   const { error } = await supabase.from("career_master_profiles").update({
     full_name: fullName,
