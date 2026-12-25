@@ -28,7 +28,7 @@ export default async function OpportunitiesPage() {
 
   const { data: profile } = await supabase.rpc("careerpilot_my_identity");
   const { data: evidence } = profile ? await supabase.rpc("careerpilot_my_evidence") : { data: [] as { verification_status: string }[] };
-  const supported = (evidence ?? []).filter(item => ["document_verified","third_party_confirmed","publicly_listed"].includes(item.verification_status)).length;
+  const supported = ((evidence ?? []) as { verification_status: string }[]).filter(item => ["document_verified","third_party_confirmed","publicly_listed"].includes(item.verification_status)).length;
   const { data } = await supabase.from("opportunity_records")
     .select("id,title,summary,opportunity_type,organisation_name,location,remote_allowed,source_name,source_url,canonical_url,deadline_at,score,score_reasoning,last_verified_at,tags")
     .eq("owner_id", auth.user.id).not("source_name","is",null)
