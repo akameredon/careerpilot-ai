@@ -47,10 +47,7 @@ export default async function CareerProfilePage({ searchParams }: { searchParams
   const { data: auth, error: authError } = await supabase.auth.getUser();
   if (authError || !auth.user) redirect("/login");
 
-  const { data: profileData, error: profileError } = await supabase
-    .from("career_master_profiles")
-    .select("id,full_name,preferred_positioning,professional_summary,search_market,opportunity_priority,timezone,daily_search_time,profile_status,profile_data,open_questions")
-    .maybeSingle();
+  const { data: profileData, error: profileError } = await supabase.rpc("careerpilot_my_identity");
 
   if (profileError) {
     return <main className="identity-shell"><section className="identity-card"><h1>Career profile is temporarily unavailable</h1><p>We could not securely load your profile. Your existing records have not been changed.</p><Link className="btn btn-outline" href="/dashboard">Return to workspace</Link></section></main>;
@@ -59,10 +56,7 @@ export default async function CareerProfilePage({ searchParams }: { searchParams
   const profile = profileData as Profile | null;
   let evidence: Evidence[] = [];
   if (profile) {
-    const result = await supabase.from("career_profile_evidence")
-      .select("id,category,claim,verification_status,evidence_needed,notes")
-      .eq("profile_id", profile.id)
-      .order("created_at", { ascending: true });
+    const result = await supabase.rpc("careerpilot_my_evidence");
     if (result.error) {
       return <main className="identity-shell"><section className="identity-card"><h1>Evidence records could not be loaded</h1><p>Your profile is safe. Refresh the page or return to the workspace.</p><Link className="btn btn-outline" href="/dashboard">Return to workspace</Link></section></main>;
     }
