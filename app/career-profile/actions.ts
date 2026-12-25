@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 const PROFILE_PATH = "/career-profile";
-const EVIDENCE_STATUSES = ["user_reported", "publicly_listed", "verified", "needs_clarification", "conflicting", "excluded"] as const;
+const EVIDENCE_STATUSES = ["user_reported", "publicly_listed", "document_verified", "third_party_confirmed", "needs_clarification", "conflicting", "excluded"] as const;
 
 async function requireUser() {
   const supabase = await createClient();
