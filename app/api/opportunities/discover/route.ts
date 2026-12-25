@@ -13,7 +13,8 @@ type FeedJob = {
   company?: string;
   description?: string;
   tags?: string[] | string;
-  job_types?: string[];\n  job_type?: string;
+  job_types?: string[];
+  job_type?: string;
   location?: string;
   candidate_required_location?: string;
   remote?: boolean;
