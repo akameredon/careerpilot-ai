@@ -30,7 +30,8 @@ type Evidence = {
 const statusLabels: Record<string, string> = {
   user_reported: "User reported",
   publicly_listed: "Publicly listed",
-  verified: "Verified",
+  document_verified: "Document verified",
+  third_party_confirmed: "Third-party confirmed",
   needs_clarification: "Needs clarification",
   conflicting: "Conflicting",
   excluded: "Excluded"
@@ -123,7 +124,7 @@ export default async function CareerProfilePage({ searchParams }: { searchParams
             <label>Full name<input name="full_name" defaultValue={profile.full_name} required maxLength={180} /></label>
             <label>Preferred positioning<input name="preferred_positioning" defaultValue={profile.preferred_positioning} maxLength={240} /></label>
             <label>Search market<select name="search_market" defaultValue={profile.search_market}><option value="global">Global</option><option value="africa">Africa</option><option value="nigeria">Nigeria</option></select></label>
-            <label>Opportunity priority<select name="opportunity_priority" defaultValue={profile.opportunity_priority}><option value="balanced">Balanced</option><option value="jobs">Jobs</option><option value="contracts">Contracts</option><option value="funding">Grants & funding</option><option value="business">Business opportunities</option></select></label>
+            <label>Opportunity priority<select name="opportunity_priority" defaultValue={profile.opportunity_priority}><option value="balanced">Balanced</option><option value="income">Income</option><option value="career">Career growth</option><option value="entrepreneurship">Entrepreneurship</option></select></label>
             <label>Timezone<input name="timezone" defaultValue={profile.timezone} placeholder="Africa/Lagos" required /></label>
             <label>Daily discovery time<input type="time" name="daily_search_time" defaultValue={profile.daily_search_time?.slice(0,5) || "08:00"} required /></label>
           </div>
