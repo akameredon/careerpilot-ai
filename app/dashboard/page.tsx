@@ -15,7 +15,8 @@ export default async function Dashboard() {
     supabase.from("opportunity_records").select("id", { count: "exact", head: true }).eq("owner_id", ownerId).not("source_name","is",null),
     supabase.from("opportunity_applications").select("id", { count: "exact", head: true }).eq("owner_id", ownerId),
     supabase.from("opportunity_tasks").select("id", { count: "exact", head: true }).eq("owner_id", ownerId).neq("status","completed"),
-    supabase.from("opportunity_records").select("id,title,organisation_name,opportunity_type,score,score_reasoning,canonical_url,source_name").eq("owner_id", ownerId).not("source_name","is",null).order("score",{ascending:false,nullsFirst:false}).limit(3)
+    supabase.from("opportunity_records").select("id,title,organisation_name,opportunity_type,score,score_reasoning,canonical_url,source_name").eq("owner_id", ownerId).not("source_name","is",null).order("score",{ascending:false,nullsFirst:false}).limit(3),
+    supabase.from("career_discovery_runs").select("local_run_date,timezone,scheduled_for,status,inserted_count,updated_count,sources,finished_at,error").eq("owner_id",ownerId).order("started_at",{ascending:false}).limit(1).maybeSingle()
   ]);
   const profileCompletion = profile ? Math.round([
     Boolean(profile.full_name), Boolean(profile.preferred_positioning),
