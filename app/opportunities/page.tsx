@@ -26,10 +26,8 @@ export default async function OpportunitiesPage() {
   const { data: auth, error } = await supabase.auth.getUser();
   if (error || !auth.user) redirect("/login");
 
-  const { data: profile } = await supabase.from("career_master_profiles")
-    .select("id,full_name,preferred_positioning,profile_status").maybeSingle();
-  const { data: evidence } = profile ? await supabase.from("career_profile_evidence")
-    .select("verification_status").eq("profile_id", profile.id) : { data: [] as { verification_status: string }[] };
+  const { data: profile } = await supabase.rpc("careerpilot_my_identity");
+  const { data: evidence } = profile ? await supabase.rpc("careerpilot_my_evidence") : { data: [] as { verification_status: string }[] };
   const supported = (evidence ?? []).filter(item => ["document_verified","third_party_confirmed","publicly_listed"].includes(item.verification_status)).length;
   const { data } = await supabase.from("opportunity_records")
     .select("id,title,summary,opportunity_type,organisation_name,location,remote_allowed,source_name,source_url,canonical_url,deadline_at,score,score_reasoning,last_verified_at,tags")
@@ -48,7 +46,7 @@ export default async function OpportunitiesPage() {
     </section>
     {!profile && <div className="radar-alert">Create your Career Identity before running discovery. <Link href="/career-profile">Build your profile →</Link></div>}
     {profile && <div className="radar-context"><div><b>Matching against:</b> {profile.preferred_positioning || profile.full_name}</div><div><b>Evidence-backed claims:</b> {supported}</div><div><b>Saved opportunities:</b> {opportunities.length}</div></div>}
-    <div className="radar-source-note"><b>Current coverage:</b> Remote OK, Arbeitnow and Remotive public job feeds. Grants, fellowships, tenders and partnership sources are not connected yet. Source listings can expire; always confirm details on the original page.</div>
+    <div className="radar-source-note"><b>Current coverage:</b> Remote OK, Arbeitnow, Remotive, Grants.gov and TED EU Procurement. Grants.gov includes grant and fellowship keyword searches; TED provides EU procurement notices. More national and international sources will be added. Source listings can expire; always confirm details on the original page.</div>
     <div className="radar-list-head"><h2>Discovered opportunities</h2><span>{opportunities.length} saved · newest source checks first</span></div>
     {opportunities.length === 0 ? <section className="radar-empty"><div className="radar-empty-icon">⌕</div><h3>No discovered opportunities yet</h3><p>Run discovery to fetch current public listings and compare them with your evidence-backed Career Identity.</p></section> :
       <section className="radar-grid">{opportunities.map(item => <article className="radar-card" key={item.id}>
